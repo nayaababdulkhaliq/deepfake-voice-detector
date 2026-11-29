@@ -69,3 +69,21 @@ h1 { margin: 0; font-size: 26px; }
 @media (max-width: 820px) {
   .btn { width: 100%; text-align: center; }
 }
+
+.row { display: flex; gap: 20px; flex-wrap: wrap; }
+.col { flex: 1; min-width: 260px; }
+.chip { padding: 8px 14px; border-radius: 20px; border: 1px solid #9aa1b2; font-size: 13px; color: var(--muted); }
+.chip.chon { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); font-weight: 600; }
+.barrow { display: flex; flex-direction: column; gap: 6px; }
+.lab { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+.bar { height: 10px; border-radius: 5px; background: var(--ph); overflow: hidden; }
+.fill { height: 100%; background: var(--primary); }
+.ph { background: var(--ph); border: 1px dashed #9aa1b2; border-radius: 8px; display: flex;
+  align-items: center; justify-content: center; color: var(--muted); font-size: 13px;
+  text-align: center; padding: 8px; }
+.note { background: #fff8e1; border: 1px solid #d9b44a; border-radius: 12px; padding: 14px 16px;
+  font-size: 14px; color: var(--text); }
+
+@media (max-width: 820px) {
+  .col { min-width: 0; flex-basis: 100%; }
+}

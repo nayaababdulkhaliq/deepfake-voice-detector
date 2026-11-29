@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import UploadBox from '../components/UploadBox'
 import { validateAudio } from '../utils/validateAudio'
+import { analyzeAudio } from '../services/analyzeAudio'
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -12,10 +13,10 @@ function formatSize(bytes) {
 export default function Analyze() {
   const [selected, setSelected] = useState(null) // { file, url }
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
   const urlRef = useRef(null)
   const navigate = useNavigate()
 
-  // Free the preview URL when leaving the page
   useEffect(() => () => {
     if (urlRef.current) URL.revokeObjectURL(urlRef.current)
   }, [])
@@ -39,6 +40,18 @@ export default function Analyze() {
     setSelected(null)
   }
 
+  async function handleAnalyze() {
+    setError('')
+    setLoading(true)
+    try {
+      const result = await analyzeAudio(selected.file)
+      navigate('/result', { state: { result } })
+    } catch {
+      setError('Analysis failed. Please try again.')
+      setLoading(false)
+    }
+  }
+
   return (
     <>
       <div>
@@ -59,7 +72,7 @@ export default function Analyze() {
             </div>
             <audio controls src={selected.url} style={{ width: '100%' }} />
             <div>
-              <button type="button" className="btn btn2" onClick={clearFile}>
+              <button type="button" className="btn btn2" onClick={clearFile} disabled={loading}>
                 Remove file
               </button>
             </div>
@@ -70,10 +83,10 @@ export default function Analyze() {
           <button
             type="button"
             className="btn"
-            disabled={!selected}
-            onClick={() => navigate('/result')}
+            disabled={!selected || loading}
+            onClick={handleAnalyze}
           >
-            Analyze audio
+            {loading ? 'Analyzing…' : 'Analyze audio'}
           </button>
         </div>
       </section>
