@@ -30,7 +30,7 @@ npm run dev
 ## Roadmap
 
 - [x] Project setup
-- [ ] Layout (header, sidebar, footer)
+- [x] Layout (header, sidebar, footer)
 - [ ] Analyze page (upload and audio player)
 - [ ] Result page (mock data)
 - [ ] Authentication
