@@ -31,7 +31,7 @@ npm run dev
 
 - [x] Project setup
 - [x] Layout (header, sidebar, footer)
-- [ ] Analyze page (upload and audio player)
+- [x] Analyze page (upload and audio player)
 - [ ] Result page (mock data)
 - [ ] Authentication
 - [ ] Model integration
