@@ -1,16 +1,41 @@
-# React + Vite
+# Deepfake Voice Detector
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application that analyzes a voice recording and checks whether it is real or AI-generated. The system also identifies the likely synthesis type: text-to-speech (TTS), voice conversion (VC) or voice cloning.
 
-Currently, two official plugins are available:
+> **Status:** Work in progress. This is a Final Year Project (BSCS, NUML).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Planned features
 
-## React Compiler
+- User authentication (sign up, sign in, password reset)
+- Audio upload and microphone recording
+- Class prediction with confidence score
+- Visual evidence (Mel spectrogram and Grad-CAM heatmap)
+- Analysis history and downloadable PDF report
+- Responsive layout with dark mode
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React (Vite), React Router
+- Firebase Authentication (planned)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+```bash
+git clone https://github.com/nayaababdulkhaliq/deepfake-voice-detector.git
+cd deepfake-voice-detector
+npm install
+npm run dev
+```
+
+## Roadmap
+
+- [x] Project setup
+- [ ] Layout (header, sidebar, footer)
+- [ ] Analyze page (upload and audio player)
+- [ ] Result page (mock data)
+- [ ] Authentication
+- [ ] Model integration
+
+## Author
+
+Nayaab, BSCS student at NUML, Rawalpindi
