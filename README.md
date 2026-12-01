@@ -36,6 +36,7 @@ npm run dev
 - [x] Result page (mock data)
 - [x] Authentication
 - [x] Landing, History and About pages
+- [x] Settings page and dark mode
 - [ ] Model integration
 
 ## Author
