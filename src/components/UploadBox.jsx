@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ACCEPTED_EXTENSIONS, MAX_SIZE_MB } from '../config'
+import { Upload } from 'lucide-react'
 
 export default function UploadBox({ onFile }) {
   const inputRef = useRef(null)
@@ -21,6 +22,7 @@ export default function UploadBox({ onFile }) {
         handleFiles(e.dataTransfer.files)
       }}
     >
+      <Upload size={32} className="dropico" aria-hidden="true" />
       <p>Drag and drop an audio file here, or</p>
       <button type="button" className="btn btn2" onClick={() => inputRef.current.click()}>
         Choose file

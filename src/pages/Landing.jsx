@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
+import { ShieldCheck, Fingerprint, Eye } from 'lucide-react'
 
 const features = [
-  { title: 'Real vs synthetic', text: 'Checks whether a voice recording is genuine or AI-generated.' },
-  { title: 'Synthesis type', text: 'Identifies the likely type: TTS, voice conversion or voice cloning.' },
-  { title: 'Visual evidence', text: 'Shows a spectrogram and a heatmap of where the model focused.' },
+  { title: 'Real vs synthetic', text: 'Checks whether a voice recording is genuine or AI-generated.', Icon: ShieldCheck },
+  { title: 'Synthesis type', text: 'Identifies the likely type: TTS, voice conversion or voice cloning.', Icon: Fingerprint },
+  { title: 'Visual evidence', text: 'Shows a spectrogram and a heatmap of where the model focused.', Icon: Eye },
 ]
 
 const steps = [
@@ -27,10 +28,11 @@ export default function Landing() {
       </section>
 
       <div className="row">
-        {features.map((f) => (
-          <section key={f.title} className="card col">
-            <h2>{f.title}</h2>
-            <p className="sub">{f.text}</p>
+        {features.map(({ title, text, Icon }) => (
+          <section key={title} className="card col">
+            <div className="fico"><Icon size={22} aria-hidden="true" /></div>
+            <h2>{title}</h2>
+            <p className="sub">{text}</p>
           </section>
         ))}
       </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Eye, Trash2 } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
 import { CLASS_LABELS } from '../config'
 import { getHistory, removeHistory, clearHistory } from '../utils/history'
@@ -62,7 +63,7 @@ export default function History() {
                 </select>
               </label>
               <button type="button" className="btn btn2" onClick={() => setConfirmOpen(true)}>
-                Clear all history
+                <Trash2 size={16} aria-hidden="true" /> Clear all history
               </button>
             </div>
 
@@ -91,11 +92,11 @@ export default function History() {
                           <div className="acts">
                             <button type="button" className="btn btn2 sm"
                               onClick={() => navigate('/result', { state: { result: e } })}>
-                              View
+                              <Eye size={16} aria-hidden="true" /> View
                             </button>
                             <button type="button" className="btn btn2 sm"
                               onClick={() => handleDelete(e.id)}>
-                              Delete
+                              <Trash2 size={16} aria-hidden="true" /> Delete
                             </button>
                           </div>
                         </td>

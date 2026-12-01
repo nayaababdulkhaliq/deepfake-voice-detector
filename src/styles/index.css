@@ -144,3 +144,15 @@ details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 :root[data-theme='dark'] .err { color: #ff8a80; }
 :root[data-theme='dark'] .ok { color: #7ddc9a; }
 :root[data-theme='dark'] .note { background: #2a2614; border-color: #8a7430; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.nv { display: flex; align-items: center; gap: 10px; }
+.linkbtn, .hr a { display: inline-flex; align-items: center; gap: 6px; }
+.iconbtn { background: none; border: 1px solid var(--border); border-radius: 8px; width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer; }
+.iconbtn:hover { background: var(--primary-soft); color: var(--primary-text); }
+.iconbtn:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 2px; }
+.fico { width: 40px; height: 40px; border-radius: 10px; background: var(--primary-soft); color: var(--primary-text);
+  display: flex; align-items: center; justify-content: center; }
+.dropico { color: var(--primary-text); }
+@media (max-width: 820px) { .hide-sm { display: none; } }

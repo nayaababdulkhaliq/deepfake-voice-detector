@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Download, RotateCcw } from 'lucide-react'
 import { CLASS_LABELS } from '../config'
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`
@@ -92,9 +93,11 @@ export default function Result() {
       </div>
 
       <div className="row">
-        <button type="button" className="btn" disabled title="Coming soon">Download report</button>
+        <button type="button" className="btn" disabled title="Coming soon">
+          <Download size={18} aria-hidden="true" /> Download report
+        </button>
         <button type="button" className="btn btn2" onClick={() => navigate('/analyze')}>
-          Analyze another file
+          <RotateCcw size={18} aria-hidden="true" /> Analyze another file
         </button>
       </div>
     </>
