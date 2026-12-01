@@ -18,6 +18,7 @@ A web application that analyzes a voice recording and checks whether it is real 
 - React (Vite), React Router
 - Firebase Authentication
 - lucide-react (icons)
+- jsPDF (PDF reports)
 
 ## Getting started
 
@@ -38,6 +39,7 @@ npm run dev
 - [x] Authentication
 - [x] Landing, History and About pages
 - [x] Settings page and dark mode
+- [x] PDF report download
 - [ ] Model integration
 
 ## Author
