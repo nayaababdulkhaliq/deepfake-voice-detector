@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Download, RotateCcw } from 'lucide-react'
 import { CLASS_LABELS } from '../config'
+import { generateReport } from '../utils/generateReport'
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`
 
@@ -29,6 +31,19 @@ export default function Result() {
   const { state } = useLocation()
   const navigate = useNavigate()
   const result = state?.result
+  const [busy, setBusy] = useState(false)
+  const [dlError, setDlError] = useState('')
+
+  async function handleDownload() {
+    setDlError('')
+    setBusy(true)
+    try {
+      await generateReport(result)
+    } catch {
+      setDlError('Could not create the report. Please try again.')
+    }
+    setBusy(false)
+  }
 
   if (!result) {
     return (
@@ -92,9 +107,11 @@ export default function Result() {
         reliable for audio very different from the training data, such as heavy noise or compression.
       </div>
 
+      {dlError && <p className="err" role="alert">{dlError}</p>}
+
       <div className="row">
-        <button type="button" className="btn" disabled title="Coming soon">
-          <Download size={18} aria-hidden="true" /> Download report
+        <button type="button" className="btn" onClick={handleDownload} disabled={busy}>
+          <Download size={18} aria-hidden="true" /> {busy ? 'Creating PDF…' : 'Download report'}
         </button>
         <button type="button" className="btn btn2" onClick={() => navigate('/analyze')}>
           <RotateCcw size={18} aria-hidden="true" /> Analyze another file
