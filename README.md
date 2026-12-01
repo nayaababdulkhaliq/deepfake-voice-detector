@@ -16,7 +16,7 @@ A web application that analyzes a voice recording and checks whether it is real 
 ## Tech stack
 
 - React (Vite), React Router
-- Firebase Authentication (planned)
+- Firebase Authentication
 
 ## Getting started
 
@@ -24,6 +24,7 @@ A web application that analyzes a voice recording and checks whether it is real 
 git clone https://github.com/nayaababdulkhaliq/deepfake-voice-detector.git
 cd deepfake-voice-detector
 npm install
+cp .env.example .env   # then fill in your Firebase config values
 npm run dev
 ```
 
@@ -33,7 +34,7 @@ npm run dev
 - [x] Layout (header, sidebar, footer)
 - [x] Analyze page (upload and audio player)
 - [x] Result page (mock data)
-- [ ] Authentication
+- [x] Authentication
 - [ ] Model integration
 
 ## Author
