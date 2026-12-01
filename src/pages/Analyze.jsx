@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import UploadBox from '../components/UploadBox'
 import { validateAudio } from '../utils/validateAudio'
 import { analyzeAudio } from '../services/analyzeAudio'
+import { useAuth } from '../context/useAuth'
+import { addHistory } from '../utils/history'
 
 function formatSize(bytes) {
   return bytes < 1024 * 1024
@@ -11,6 +13,7 @@ function formatSize(bytes) {
 }
 
 export default function Analyze() {
+    const { user } = useAuth()
   const [selected, setSelected] = useState(null) // { file, url }
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -45,6 +48,11 @@ export default function Analyze() {
     setLoading(true)
     try {
       const result = await analyzeAudio(selected.file)
+            addHistory(user.uid, {
+        ...result,
+        id: crypto.randomUUID(),
+        date: new Date().toISOString(),
+      })
       navigate('/result', { state: { result } })
     } catch {
       setError('Analysis failed. Please try again.')
