@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { CLASS_LABELS } from '../config'
 import { getHistory, removeHistory, clearHistory } from '../utils/history'
+import ConfirmDialog from '../components/ConfirmDialog'
 
 export default function History() {
   const { user } = useAuth()
@@ -10,6 +11,7 @@ export default function History() {
   const [entries, setEntries] = useState(() => getHistory(user.uid))
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all')
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
   const shown = entries.filter(
     (e) =>
@@ -21,11 +23,10 @@ export default function History() {
     setEntries(removeHistory(user.uid, id))
   }
 
-  function handleClear() {
-    if (window.confirm('Delete all history? This cannot be undone.')) {
-      clearHistory(user.uid)
-      setEntries([])
-    }
+  function handleConfirmClear() {
+    clearHistory(user.uid)
+    setEntries([])
+    setConfirmOpen(false)
   }
 
   return (
@@ -60,7 +61,7 @@ export default function History() {
                   ))}
                 </select>
               </label>
-              <button type="button" className="btn btn2" onClick={handleClear}>
+              <button type="button" className="btn btn2" onClick={() => setConfirmOpen(true)}>
                 Clear all history
               </button>
             </div>
@@ -107,6 +108,16 @@ export default function History() {
           </>
         )}
       </section>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Delete all history?"
+        message="This removes all saved analyses from this browser. This cannot be undone."
+        confirmLabel="Delete all"
+        danger
+        onConfirm={handleConfirmClear}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </>
   )
 }
