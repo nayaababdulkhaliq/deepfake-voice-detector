@@ -35,6 +35,7 @@ npm run dev
 - [x] Analyze page (upload and audio player)
 - [x] Result page (mock data)
 - [x] Authentication
+- [x] Landing, History and About pages
 - [ ] Model integration
 
 ## Author
