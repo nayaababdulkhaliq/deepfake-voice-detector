@@ -87,3 +87,16 @@ h1 { margin: 0; font-size: 26px; }
 @media (max-width: 820px) {
   .col { min-width: 0; flex-basis: 100%; }
 }
+
+.au { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+.au .card { width: 100%; max-width: 420px; }
+.fld { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.in { height: 44px; border: 1px solid #9aa1b2; border-radius: 8px; padding: 0 12px; font-size: 14px;
+  background: var(--surface); color: var(--text); width: 100%; }
+.in:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 1px; }
+.chk { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.lk { color: var(--primary-text); font-weight: 600; font-size: 14px; }
+.ctr { text-align: center; font-size: 14px; color: var(--muted); margin: 0; }
+.linkbtn { background: none; border: 0; padding: 8px; font: inherit; color: var(--muted); cursor: pointer; }
+.ok { margin: 0; color: #1b6e3a; font-size: 14px; }
+.center { padding: 32px; text-align: center; }
